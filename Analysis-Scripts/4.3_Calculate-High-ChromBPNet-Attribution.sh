@@ -16,6 +16,8 @@ conda activate deeptools
 cd $workingDir/4_Dual-Elements
 mkdir -p ChromBPNet/Attribution-Calculations/
 
+rm -f running.output
+
 for i in `seq 1 1 6`
 do
     cell=$(awk '{if (NR == '$i') print $1}' $list | awk -F "_" '{print $3}')
@@ -37,10 +39,11 @@ do
     python $scriptDir/pull-high-chrombpnet.py $bigWig tmp.e > out.1
     python $scriptDir/pull-high-chrombpnet.py $bigWig tmp.c > out.2
 
-    ENorm=$(sort -k7,7rg out.1 | \
-	awk '{a[i++]=$7/($3-$2);}END {x=int((i+1)/2); if (x < (i+1)/2) print (a[x-1]+a[x])/2; else print a[x-1];}')
-    CNorm=$(sort -k7,7rg out.2 | \
-	awk '{a[i++]=$7/($3-$2);}END {x=int((i+1)/2); if (x < (i+1)/2) print (a[x-1]+a[x])/2; else print a[x-1];}')
+    ENorm=$(awk '{print $7/($3-$2)}' out.1 | sort -gr | \
+    awk '{a[i++]=$1;}END {x=int((i+1)/2); if (x < (i+1)/2) print (a[x-1]+a[x])/2; else print a[x-1];}')
+
+    CNorm=$(awk '{print $7/($3-$2)}' out.2 | sort -gr | \
+    awk '{a[i++]=$1;}END {x=int((i+1)/2); if (x < (i+1)/2) print (a[x-1]+a[x])/2; else print a[x-1];}')
 
     ERaw=$(sort -k7,7rg out.1 | \
         awk '{a[i++]=$7;}END {x=int((i+1)/2); if (x < (i+1)/2) print (a[x-1]+a[x])/2; else print a[x-1];}')

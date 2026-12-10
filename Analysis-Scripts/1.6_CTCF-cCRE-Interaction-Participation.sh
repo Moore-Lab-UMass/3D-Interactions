@@ -7,8 +7,9 @@ workingDir=~/Moore-Lab/Papers/3D-Genome
 list=$workingDir/0_Reference-Set-Up/Master-Biosample-Experiment-List.txt
 registryDir=/home/moorej3/Lab/ENCODE/Encyclopedia/V7/Registry/V7-hg38/
 dataDir=/data/projects/encode/data/
+scriptDir=~/GitHub/3D-Interactions/Analysis-Scripts/Toolkit
 
-#cd $workingDir/1_General-Comparisons
+cd $workingDir/1_General-Comparisons
 
 rm -f running.out
 for i in `seq 1 1 6`
@@ -80,7 +81,7 @@ do
     nZ=$(sort -k2,2g tmp.no | awk '{a[i++]=$2;}END {x=int((i+1)/2); if (x < (i+1)/2) print (a[x-1]+a[x])/2; else print a[x-1];}')
     nSig=$(sort -k3,3g tmp.no | awk '{a[i++]=$3;}END {x=int((i+1)/2); if (x < (i+1)/2) print (a[x-1]+a[x])/2; else print a[x-1];}')
 
-    p=$(Rscript $signalDir/signal-p.R | awk '{print $1}')
+    p=$(Rscript $scriptDir/signal-p.R | awk '{print $1}')
 
     echo -e $cell "\t" $yZ "\t" $nZ "\t" $ySig "\t" $nSig "\t" $p >> running.ctcf
 
@@ -167,7 +168,7 @@ nO=$(awk 'FNR==NR {x[$1];next} !($4 in x)' running.out1 tmp.ctcf | bedtools inte
 
 echo -e $cell "\t" $arch "\t" $yO "\t" $noarch "\t" $nO >> running.rad21
 
-mv running.output Summary-CTCF-Bound-Interactions-RAD21-Overlap.txt
+mv running.rad21 Summary-CTCF-Bound-Interactions-RAD21-Overlap.txt
 
 
 rm -f tmp* running.*

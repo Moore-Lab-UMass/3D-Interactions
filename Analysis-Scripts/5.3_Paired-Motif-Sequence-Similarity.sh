@@ -37,8 +37,8 @@ do
 	--matrix-output ctcf_matrix.tsv --matrix-metric sequence
 
 
-    awk '{print $12}' tf.tsv > tmp.b
-    awk '{print $12}' ctcf.tsv > tmp.a
+    awk 'NR > 1 {print $12}' tf.tsv > tmp.b
+    awk 'NR > 1 {print $12}' ctcf.tsv > tmp.a
 
     a=$(sort -k1,1rg tmp.a | awk '{a[i++]=$1;}END {x=int((i+1)/2); if (x < (i+1)/2) print (a[x-1]+a[x])/2; else print a[x-1];}')
     b=$(sort -k1,1rg tmp.b | awk '{a[i++]=$1;}END {x=int((i+1)/2); if (x < (i+1)/2) print (a[x-1]+a[x])/2; else print a[x-1];}')
@@ -66,8 +66,8 @@ mv running.output Summary-Paired-Similarity-Scores.txt
 tfs=(JUN CEBPB ATF1 RXRA FOXA2 HNF4A)
 for tf in ${tfs[@]}
 do
-    awk '{if (NR > 1) print $8 "\t" "'$tf'-CTCF" "\t" "TF"}' Similarity-Scores/$tf-CTCF.75.tsv >> running.output
-    awk '{if (NR > 1) print $8 "\t" "'$tf'-CTCF" "\t" "CTCF"}' Similarity-Scores/CTCF-$tf.75.tsv >> running.output
+    awk '{if (NR > 1) print $12 "\t" "'$tf'-CTCF" "\t" "TF"}' Similarity-Scores/$tf-CTCF.75.tsv >> running.output
+    awk '{if (NR > 1) print $12 "\t" "'$tf'-CTCF" "\t" "CTCF"}' Similarity-Scores/CTCF-$tf.75.tsv >> running.output
 done
 
 mv running.output Example-TF-Paired-Similarity.txt

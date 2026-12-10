@@ -65,6 +65,6 @@ do
     rm tmp.*
 done
 
-mv running.summary 3_Candidate-Architectural/Recurrence-Across-Cell-Lines/Summary-Recurrence-$assay-Split.txt
-mv running.summary2 3_Candidate-Architectural/Recurrence-Across-Cell-Lines/Summary-Recurrence-$assay-Counts.txt
+mv running.summary ../3_Candidate-Architectural/Recurrence-Across-Cell-Lines/Summary-Recurrence-$assay-Split.txt
+mv running.summary2 ../3_Candidate-Architectural/Recurrence-Across-Cell-Lines/Summary-Recurrence-$assay-Counts.txt
 rm running.*

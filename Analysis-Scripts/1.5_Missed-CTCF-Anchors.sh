@@ -11,7 +11,7 @@ ccreDir=$registryDir/Cell-Type-Specific/Individual-Files
 dataDir=/data/projects/encode/data/
 scriptDir=~/GitHub/3D-Interactions/Analysis-Scripts/Toolkit
 
-cd $workingDir/2_Promoter-Centric
+cd $workingDir/1_General-Comparisons
 
 for i in `seq 1 1 6`
 do
@@ -29,7 +29,7 @@ do
     do
 	#echo $assay
 	grep "__"$assay $links | grep -v "CTCF-Anchor" | awk '{print $1 "\t" $2 "\t" $3 "\t" $4 "\t" $5 "\t" $6}' | bedtools pairtobed -type either -a - -b tmp.ctcf | \
-	    awk '{print $1 "\t" $2 "\t" $3 "\n" $4 "\t" $5 "\t" $6}' | bedtools intersect -v -a stdin -b tmp.ctcf | sort -k1,1 -k2,2n | \
+	    awk '{print $1 "\t" $2 "\t" $3 "\n" $4 "\t" $5 "\t" $6}' | sort -u | bedtools intersect -v -a stdin -b tmp.ctcf | sort -k1,1 -k2,2n | \
 	    bedtools closest -d -a stdin -b tmp.ctcf  >> tmp.out
     done
     cat tmp.out | awk '{if ($NF > 2000) sum += 1}END{print "'$cell'" "\t" NR "\t" sum "\t" sum/NR}' >> running.out

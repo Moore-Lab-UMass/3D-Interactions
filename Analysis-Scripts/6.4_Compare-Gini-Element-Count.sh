@@ -1,3 +1,8 @@
+#Jill Moore
+#UMass Chan
+#October 2026
+
+
 gini=/zata/public_html/users/elhajjajys/cCRE_paper/tissue_specificity/BRUseq_matrix.gene_sense.avg.quantile.gini.tsv
 scriptDir=/data/zusers/moorej3/GitHub/3D-Interactions/Analysis-Scripts/Toolkit
 
@@ -7,7 +12,7 @@ registryDir=/home/moorej3/Lab/ENCODE/Encyclopedia/V7/Registry/V7-hg38/
 ccreDir=$registryDir/Cell-Type-Specific/Individual-Files
 dataDir=/data/projects/encode/data/
 
-cd $workingDir/5_Biological-Spectrum/
+cd $workingDir/6_Biological-Spectrum/
 
 source ~/.bashrc
 conda activate clinfun

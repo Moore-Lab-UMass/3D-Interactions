@@ -71,7 +71,10 @@ do
     do
         echo $group
 
-        awk 'FNR==NR {x[$1];next} ($1 in x)' tmp.$group Promoter-Promoter-Pairs/$cell.P-P-Pairs.txt | awk '{print $1 "\t" $5}' | sort -u > tmp.pairs
+	awk 'FNR==NR {x[$1];next} ($1 in x)' tmp.$group Promoter-Promoter-Pairs/$cell.P-P-Pairs.txt | awk '{print $1 "\t" $5}' | sort -u > tmp.pairs
+	awk 'FNR==NR {x[$1];next} ($2 in x)' tmp.$group Promoter-Promoter-Pairs/$cell.P-P-Pairs.txt | awk '{print $2 "\t" $4}' | sort -u >> tmp.pairs
+        sort -u tmp.pairs > tmp.tmp
+	mv tmp.tmp tmp.pairs
         python ~/bin/count.py tmp.pairs 0 | awk '{print $0 "\t" "'$group'" "\t" "P-P"}' >> running.tmp
     done
 

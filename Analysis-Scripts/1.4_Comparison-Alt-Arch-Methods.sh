@@ -10,8 +10,9 @@ dataDir=/data/projects/encode/data/
 
 cd $workingDir/1_General-Comparisons/
 
+source ~/.bashrc
 
-rm -f tmp.out
+rm -f tmp.out running.out
     
 i=4 #K562
 
@@ -37,7 +38,7 @@ do
 
     a=$(wc -l tmp.$assay.CTCF | awk '{print $1}')
     b=$(wc -l tmp.$assay.RAD21 | awk '{print $1}')
-    awk 'FNR==NR {x[$0];next} ($0 in x)' tmp.$assay.CTCF tmp.$assay.RAD21 | wc -l | awk '{print "'$cell'" "\t" "'$assay'" "\t" "'$a'" "\t" "'$b'"  "\t" $1}' > running.out
+    awk 'FNR==NR {x[$0];next} ($0 in x)' tmp.$assay.CTCF tmp.$assay.RAD21 | wc -l | awk '{print "'$cell'" "\t" "'$assay'" "\t" "'$a'" "\t" "'$b'"  "\t" $1}' >> running.out
 
 done
 
@@ -103,7 +104,7 @@ do
     done
 
     awk '{print $1 "\t" $2 "\t" $3 "\t" $4 "\t" $5 "\t" $6}' running.out1 | \
-        bedtools pairtobed -type both -a stdin -b tmp.ctcf > tmp.links
+        bedtools pairtobed -type both -a stdin -b tmp.ctcf | awk '{print $1 "\t" $2 "\t" $3 "\t" $4 "\t" $5 "\t" $6}' | sort -u > tmp.links
 
     totalLinks=$(wc -l tmp.links | awk '{print $1}')
 

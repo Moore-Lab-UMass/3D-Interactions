@@ -9,6 +9,7 @@ ccreDir=$registryDir/Cell-Type-Specific/Individual-Files
 dataDir=/data/projects/encode/data/
 tss=~/Lab/Reference/Human/hg38/GENCODE40/TSS.Basic.bed
 genes=~/Lab/Reference/Human/hg38/GENCODE40/Genes.Basic.bed
+scriptDir=~/GitHub/3D-Interactions/Analysis-Scripts/Toolkit
 
 cd $workingDir/2_Promoter-Centric
 
@@ -102,7 +103,7 @@ do
     awk 'FNR==NR {x[$1];next} ($4 in x)' tmp.assignments tmp.pls | \
 	awk '{print $1 "\t" $2 "\t" $3 "\t" $4}' | sort -k1,1 -k2,2n | bedtools closest -k 100 -d -a stdin -b $tss > tmp.100
     awk 'FNR==NR {x[$1$2];next} !($4$11 in x)' ~/Lab/ENCODE/Encyclopedia/V7/Registry/V7-hg38/PLS-Gene-List.hg38-V4.txt tmp.100 > tmp.filtered
-    python filter.py tmp.filtered > tmp.all-tss-closest
+    python $scriptDir/filter-promoter.py tmp.filtered > tmp.all-tss-closest
     wc -l tmp.all-tss-closest | awk '{print $1 "\t" "'$totalPLS'"}'
     awk 'FNR==NR {x[$1$3];next} ($1$2 in x)' tmp.assignments tmp.all-tss-closest > out.round-1
 
@@ -160,7 +161,7 @@ do
     cell=$(awk '{if (NR == '$i') print $1}' $list | awk -F "_" '{print $3}')
     dnase=$(awk '{if (NR == '$i') print $9}' $list)
     ctcfChIP=$(awk '{if (NR == '$i') print $14"-"$15}' $list)
-    awk '{if ($2 > 2.32) print $0}' $registryDir/signal-output/$ctcfChIP.txt |
+    awk '{if ($2 > 1.64) print $0}' $registryDir/signal-output/$ctcfChIP.txt |
         awk 'FNR==NR {x[$1];next} ($4 in x)' - $registryDir/hg38-cCREs-Unfiltered.bed > tmp.dels
 
     grep PLS $ccreDir/$dnase*bed > tmp.pls
